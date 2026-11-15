@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Philip Health And Fitness v11.1 💪</title>
+<title>Philip Health And Fitness v11.2 💪</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -774,7 +774,7 @@ html[data-style="gym"] #tab-food .food-item.bought .food-name{color:#6E6E76!impo
 <!-- HEADER -->
 <div class="hdr">
   <div class="hdr-eyebrow">PHILIP'S</div>
-  <div class="hdr-title">Health &amp; Fitness <span class="hdr-ver">v11.1</span></div>
+  <div class="hdr-title">Health &amp; Fitness <span class="hdr-ver">v11.2</span></div>
   <div class="hdr-pill">
     <span class="hp-item"><span class="hp-ic">📅</span><b id="hdrDate">—</b></span>
     <span class="hp-sep"></span>
@@ -2300,7 +2300,6 @@ html body .food-budget-card{padding:14px!important;background:#141416!important;
 .v11-fi{display:flex;align-items:center;gap:12px;background:#141416;border:1px solid #1F2023;border-radius:16px;padding:10px 12px;margin:0 0 6px;cursor:pointer}
 .v11-fi.on{border-color:#1D4D2F}
 .v11-fi .v11-ti{width:38px;height:38px;border-radius:11px;font-size:18px}
-.v11-fi.on .v11-ti{background:#163322;color:#4ADE80}
 .v11-fn{font-size:14px;font-weight:600;color:#F4F4F5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v11-fi.on .v11-fn{text-decoration:line-through;color:#71717A}
 .v11-fq{font-size:12px;color:#8B8F97}
@@ -2314,10 +2313,11 @@ html body .food-budget-card{padding:14px!important;background:#141416!important;
 .v11-mk{background:#141416;border:1px solid #1F2023;border-radius:16px;margin:0 0 8px;overflow:hidden}
 .v11-mk.on{border-color:#1D4D2F}
 .v11-mk .v11-ti{width:42px;height:42px}
-.v11-mk.on .v11-ti{background:#163322;color:#4ADE80}
 .v11-add{font:inherit;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;background:#1F2023;border:1px solid #2C2D31;color:#E4E4E7;white-space:nowrap;flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .v11-add.on{background:#16A34A;border-color:#16A34A;color:#fff}
 .v11-shop{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:10px;border-radius:11px;background:#1B1C1F;border:1px solid #2C2D31;color:#F4F4F5;font:inherit;font-size:13px;cursor:pointer}
+/* icon colours (Food tab) */
+html body .v11-ti.ic-egg{background:#2A2212;color:#FBBF24}html body .v11-ti.ic-fish{background:#0C2A38;color:#5AC8FA}html body .v11-ti.ic-meat{background:#2A1418;color:#FB7185}html body .v11-ti.ic-seed{background:#1E2A12;color:#A3E635}html body .v11-ti.ic-bowl,html body .v11-ti.ic-soup{background:#2A1C10;color:#FB923C}html body .v11-ti.ic-leaf{background:#0F2A22;color:#34D399}html body .v11-ti.ic-apple{background:#2A1214;color:#F87171}html body .v11-ti.ic-cup{background:#1C1B33;color:#A78BFA}html body .v11-ti.ic-cart{background:#1F2023;color:#D4D4D8}
 /* 10. Weight tab */
 html body #tab-health>*:not(#v11W){display:none!important}
 #v11W{padding-top:14px}
@@ -2502,7 +2502,7 @@ function shopList(){var cont=$('foodCats');if(!cont)return;var h='';
   CAT_ORDER.forEach(function(cat){var items=cat==='Other'?D.food.filter(function(x){return CAT_ORDER.indexOf(x.cat)===-1||x.cat==='Other';}):D.food.filter(function(x){return x.cat===cat;});if(!items.length)return;
     var ct=0;items.forEach(function(x){ct+=Number(x.price)||0;});
     h+='<div class="v11-cat"><span class="v11-g">'+cat.toUpperCase()+' · '+items.length+'</span><span class="v11-mu">GHS '+num(ct)+'</span></div>';
-    items.forEach(function(x){h+='<div class="v11-fi'+(x.bought?' on':'')+'" onclick="toggleFood(\''+x.id+'\')"><span class="v11-ti">'+I(catIcon(x))+'</span><div style="flex:1;min-width:0"><div class="v11-fn">'+E(x.name)+'</div>'+(x.qty?'<div class="v11-fq">'+E(x.qty)+'</div>':'')+'</div><span class="v11-fp">GHS '+num(x.price)+'</span><span class="v11-cb'+(x.bought?' on':'')+'">'+(x.bought?I('check'):'')+'</span></div>';});});
+    items.forEach(function(x){h+='<div class="v11-fi'+(x.bought?' on':'')+'" onclick="toggleFood(\''+x.id+'\')"><span class="v11-ti ic-'+catIcon(x)+'">'+I(catIcon(x))+'</span><div style="flex:1;min-width:0"><div class="v11-fn">'+E(x.name)+'</div>'+(x.qty?'<div class="v11-fq">'+E(x.qty)+'</div>':'')+'</div><span class="v11-fp">GHS '+num(x.price)+'</span><span class="v11-cb'+(x.bought?' on':'')+'">'+(x.bought?I('check'):'')+'</span></div>';});});
   cont.innerHTML=h;}
 var _rf=window.renderFood;window.renderFood=function(){var r=_rf.apply(this,arguments);try{shopSummary();shopList();}catch(e){}try{tiles();}catch(e){}return r;};
 
@@ -2513,7 +2513,7 @@ var _rm=window.renderMeals;window.renderMeals=function(){var r=_rm.apply(this,ar
   MEAL_GROUPS.forEach(function(g){h+='<div class="v11-mg">'+I(g==='Morning'?'sunrise':'moon','color:#4ADE80')+(g==='Morning'?'MORNING':'EVENING')+'</div>';
     var ms=D.meals.filter(function(m){return m.group===g;});if(!ms.length){h+='<div class="v11-empty">No meals yet. Add one in Settings, then Meals.</div>';return;}
     ms.forEach(function(m){var on=!!planHas(m),open=!!expandedMeal[m.id],items=(typeof MEAL_ITEMS!=='undefined'&&MEAL_ITEMS[m.id])||[];
-      h+='<div class="v11-mk'+(on?' on':'')+'"><div class="v11-mch" onclick="toggleMeal(\''+m.id+'\')"><span class="v11-ti">'+I(mealIcon(m))+'</span><div class="v11-nm"><div class="n1">'+E(m.name)+'</div><div class="n2">'+(open?'Tap to close':'Tap to see how to prepare')+'</div></div>'+
+      h+='<div class="v11-mk'+(on?' on':'')+'"><div class="v11-mch" onclick="toggleMeal(\''+m.id+'\')"><span class="v11-ti ic-'+mealIcon(m)+'">'+I(mealIcon(m))+'</span><div class="v11-nm"><div class="n1">'+E(m.name)+'</div><div class="n2">'+(open?'Tap to close':'Tap to see how to prepare')+'</div></div>'+
         '<button class="v11-add'+(on?' on':'')+'" onclick="event.stopPropagation();v11MealBtn(\''+m.id+'\')">'+(on?I('check')+'Added':'+ Add')+'</button></div>';
       if(open){h+='<div class="v11-steps">';
         if(items.length)h+='<div class="v11-lbl">YOU NEED</div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">'+items.map(function(it){return '<span class="v11-chip">'+E(it.name)+'</span>';}).join('')+'</div>';
@@ -2582,7 +2582,7 @@ function buildW(){var tab=$('tab-health');if(!tab||$('v11W'))return;var w=docume
     '<div class="v11-sec" id="v11JDoneH">FINISHED JOURNEYS</div><div id="v11JDone"></div>';
   tab.insertBefore(w,tab.firstChild);var row=document.querySelector('.weight-add-row');if(row)$('v11LogSlot').appendChild(row);var inp=$('wgInput');if(inp){inp.placeholder="This week's weight (kg)";inp.setAttribute('inputmode','decimal');}var b=document.querySelector('.weight-add-btn');if(b)b.textContent='Log';}
 function renderW(){buildW();ensureJ();var ws=sortedW();
-  if(!ws.length){$('v11WS').textContent='—';$('v11WN').textContent='—';$('v11WL').textContent='—';$('v11WTr').textContent='';$('v11Bars').innerHTML='<div class="v11-mu" style="font-size:13px;padding:6px 0">Log your first weigh-in below. Weigh on the same day each week, in the morning after the toilet and before eating.</div>';$('v11WList').innerHTML='<div class="v11-empty">No weigh-ins yet.</div>';renderJ();return;}
+  if(!ws.length){$('v11WS').textContent='—';$('v11WN').textContent='—';$('v11WL').textContent='—';$('v11WTr').textContent='';$('v11Bars').innerHTML='';$('v11WList').innerHTML='<div class="v11-empty">No weigh-ins yet.</div>';renderJ();return;}
   var first=ws[0],last=ws[ws.length-1],lost=Math.round((first.v-last.v)*10)/10;
   $('v11WS').textContent=kg(first.v);$('v11WN').textContent=kg(last.v);$('v11WL').textContent=kg(Math.abs(lost));$('v11WLl').textContent=lost<0?'Gained':'Lost';
   var weeks=Math.max(1,Math.floor(dayDiff(first.d,last.d)/7)+1);var tr=$('v11WTr');tr.className=lost>0?'v11-g':lost<0?'v11-a':'v11-mu';tr.textContent=ws.length<2?'First weigh-in logged':(lost>0?'▼ '+kg(lost)+' kg':lost<0?'▲ '+kg(-lost)+' kg':'No change')+' in '+weeks+' week'+(weeks===1?'':'s');
