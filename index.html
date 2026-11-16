@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Philip Health And Fitness v11.2 💪</title>
+<title>Philip Health And Fitness v11.3 💪</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -774,7 +774,7 @@ html[data-style="gym"] #tab-food .food-item.bought .food-name{color:#6E6E76!impo
 <!-- HEADER -->
 <div class="hdr">
   <div class="hdr-eyebrow">PHILIP'S</div>
-  <div class="hdr-title">Health &amp; Fitness <span class="hdr-ver">v11.2</span></div>
+  <div class="hdr-title">Health &amp; Fitness <span class="hdr-ver">v11.3</span></div>
   <div class="hdr-pill">
     <span class="hp-item"><span class="hp-ic">📅</span><b id="hdrDate">—</b></span>
     <span class="hp-sep"></span>
@@ -1270,7 +1270,7 @@ function renderToday(){
   document.getElementById('wkDesc').textContent=sc.desc;
   const bw=document.getElementById('wkBtnWrap');
   if(sc.isRest)bw.innerHTML='';
-  else bw.innerHTML=`<button class="wk-btn ${dd.wk?'done':'pend'} ${dd.wk?'status-green':'status-red'}" onclick="toggleWorkout()">${dd.wk?'✓ Session Complete!':'Mark Session Done'}</button>`;
+  else bw.innerHTML=`<button class="wk-btn ${dd.wk?'done':'pend'} ${dd.wk?'status-green':'status-red'}" onclick="toggleWorkout()">${dd.wk?'<svg class="wkb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Session Complete!':'<svg class="wkb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Mark Session Done'}</button>`;
   renderSteps(k);renderWater();renderTodayLog();if(syncMealFlags(k))save();updRing();
 }
 
@@ -2379,6 +2379,21 @@ html body #tab-settings .s99-card.v11-hide{display:none!important}
 .v11-pb{font:inherit;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;background:#1F2023;border:1px solid #2C2D31;color:#E4E4E7;cursor:pointer;white-space:nowrap}
 .v11-pb.g{background:#16A34A;border-color:#16A34A;color:#fff}
 .v11-note{font-size:12.5px;color:#8B8F97;margin:10px 16px 0;line-height:1.5}
+/* v11.3: session button done vs not done, Steps and Water style 1 */
+html body #wkBtnWrap .wk-btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+html body #wkBtnWrap .wk-btn .wkb-ic{width:24px;height:24px;flex:none}
+html body #wkBtnWrap .wk-btn.pend{background:#1F2023!important;color:#E4E4E7!important;border:1px solid #2C2D31!important}
+html body #wkBtnWrap .wk-btn.pend .wkb-ic{color:#71717A}
+html body #wkBtnWrap .wk-btn.done{background:#16A34A!important;color:#FFFFFF!important;border:1px solid #16A34A!important}
+html body #wkBtnWrap .wk-btn.done .wkb-ic{color:#FFFFFF}
+.v11-ti .v113-ic{width:28px;height:28px;display:block}
+.v113-bar{height:8px;border-radius:5px;background:#1F2023;overflow:hidden;margin:2px 0 4px}
+.v113-bar i{display:block;height:100%;width:0;border-radius:5px;background:#16A34A;transition:width .4s}
+html body #waterCard .glasses-grid{display:flex!important;gap:4px!important;margin:2px 0 4px!important;flex-wrap:nowrap}
+html body #waterCard .gdot{width:30px!important;height:30px!important;max-width:30px!important;flex:none!important;border:none!important;border-radius:6px!important;background:transparent!important;padding:2px!important;color:#2C2D31!important;display:flex;align-items:center;justify-content:center}
+html body #waterCard .gdot.filled{background:transparent!important;color:#5AC8FA!important}
+html body #waterCard .gdot svg{width:100%;height:100%;display:block}
+html body #waterCard .gdot:not(.filled) .gw{opacity:0}
 </style>
 <script id="v110-js">
 (function(){
@@ -2450,13 +2465,14 @@ function todayBanner(){var card=$('wkCard');if(!card)return;var sc=SCHED[new Dat
 var _rt=window.renderToday;window.renderToday=function(){var r=_rt.apply(this,arguments);try{todayBanner();}catch(e){}return r;};
 
 /* ---------- 7. Steps and Water cards ---------- */
+var FOOT113='<svg class="v113-ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="7.2" cy="7" rx="3.3" ry="4.8"/><ellipse cx="7.6" cy="14.6" rx="2.5" ry="2.1"/><ellipse cx="16.8" cy="11" rx="3.3" ry="4.8"/><ellipse cx="16.4" cy="18.6" rx="2.5" ry="2.1"/></g></svg>',DROP113='<svg class="v113-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5s7 7.6 7 12.3a7 7 0 0 1-14 0C5 10.1 12 2.5 12 2.5z" fill="currentColor"/><path d="M9 14.5a3 3 0 0 0 3 3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg>',GLASS113='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14l-1.6 17.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="gw" d="M6.3 10.5c1.9.9 3.8.9 5.7 0s3.8-.9 5.7 0l-.9 9.4a1.2 1.2 0 0 1-1.2 1.1H8.4a1.2 1.2 0 0 1-1.2-1.1z" fill="currentColor"/></svg>';
 function buildNums(){
   var sc=$('stepsCard'),wc=$('waterCard');
-  if(sc&&!sc.querySelector('.v11-mh')){var h=document.createElement('div');h.className='v11-mh';h.innerHTML='<span class="v11-ti gr">'+I('foot')+'</span><div style="flex:1;min-width:0"><div class="v11-ml">Steps</div><div class="v11-mv" id="v11Steps">0</div></div><span class="v11-ms" id="v11StepsSt"></span>';sc.querySelector('.m-side').insertBefore(h,sc.querySelector('.m-side').firstChild);}
-  if(wc&&!wc.querySelector('.v11-mh')){var h2=document.createElement('div');h2.className='v11-mh';h2.innerHTML='<span class="v11-ti bl">'+I('drop')+'</span><div style="flex:1;min-width:0" id="v11WBox"><div class="v11-ml" id="v11Water">Water</div></div>';var side=wc.querySelector('.m-side');side.insertBefore(h2,side.firstChild);var g=$('glassesGrid');if(g)$('v11WBox').appendChild(g);var pl=wc.querySelector('.m-pm.plus');if(pl)pl.innerHTML='+ Add a glass (250 ml)';var mi=wc.querySelector('.m-pm:not(.plus)');if(mi)mi.setAttribute('aria-label','Remove a glass');}
+  if(sc&&!sc.querySelector('.v11-mh')){var h=document.createElement('div');h.className='v11-mh';h.innerHTML='<span class="v11-ti gr">'+FOOT113+'</span><div style="flex:1;min-width:0"><div class="v11-ml">Steps</div><div class="v11-mv" id="v11Steps">0</div></div><span class="v11-ms" id="v11StepsSt"></span>';sc.querySelector('.m-side').insertBefore(h,sc.querySelector('.m-side').firstChild);var sb=document.createElement('div');sb.className='v113-bar';sb.innerHTML='<i id="v113StepBar"></i>';h.parentNode.insertBefore(sb,h.nextSibling);}
+  if(wc&&!wc.querySelector('.v11-mh')){var h2=document.createElement('div');h2.className='v11-mh';h2.innerHTML='<span class="v11-ti bl">'+DROP113+'</span><div style="flex:1;min-width:0" id="v11WBox"><div class="v11-ml">Water</div><div class="v11-mv" id="v11Water">0</div></div>';var side=wc.querySelector('.m-side');side.insertBefore(h2,side.firstChild);var g=$('glassesGrid');if(g)side.insertBefore(g,h2.nextSibling);var pl=wc.querySelector('.m-pm.plus');if(pl)pl.innerHTML='+ Add a glass (250 ml)';var mi=wc.querySelector('.m-pm:not(.plus)');if(mi)mi.setAttribute('aria-label','Remove a glass');}
 }
-function stepsHead(){var dd=readDD(todayKey());var s=dd.steps||0;var e=$('v11Steps');if(e)e.innerHTML=num(s)+' <small>/ '+num(STEP_GOAL)+'</small>';var t=$('v11StepsSt');if(t){if(s>=STEP_GOAL){t.textContent='Goal hit';t.className='v11-ms v11-g';}else{t.textContent=num(STEP_GOAL-s)+' to go';t.className='v11-ms';}}}
-function waterHead(){var dd=readDD(todayKey());var g=dd.water||0;var e=$('v11Water');if(e)e.textContent='Water · '+num(g*250)+' ml · '+g+' of '+WATER_GOAL+' glasses';}
+function stepsHead(){var dd=readDD(todayKey());var s=dd.steps||0;var e=$('v11Steps');if(e)e.innerHTML=num(s)+' <small>/ '+num(STEP_GOAL)+'</small>';var t=$('v11StepsSt');if(t){if(s>=STEP_GOAL){t.textContent='Goal hit';t.className='v11-ms v11-g';}else{t.textContent=Math.floor(s/STEP_GOAL*100)+'%';t.className='v11-ms';}}var b=$('v113StepBar');if(b)b.style.width=Math.min(100,Math.round(s/STEP_GOAL*100))+'%';}
+function waterHead(){var dd=readDD(todayKey());var g=dd.water||0;var e=$('v11Water');if(e)e.innerHTML=num(g*250)+' <small>ml · '+g+' of '+WATER_GOAL+' glasses</small>';var gr=$('glassesGrid');if(gr)Array.prototype.forEach.call(gr.querySelectorAll('.gdot'),function(d,i){d.innerHTML=GLASS113;d.setAttribute('aria-label','Glass '+(i+1));});}
 var _rs=window.renderSteps;window.renderSteps=function(){var r=_rs.apply(this,arguments);try{stepsHead();}catch(e){}return r;};
 var _rw=window.renderWater;window.renderWater=function(){var r=_rw.apply(this,arguments);try{waterHead();}catch(e){}return r;};
 
