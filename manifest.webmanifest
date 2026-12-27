@@ -28,5 +28,51 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add water",
+      "url": "./?go=water",
+      "icons": [
+        {
+          "src": "./icons/q-water.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Add steps",
+      "url": "./?go=steps",
+      "icons": [
+        {
+          "src": "./icons/q-steps.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Add my weight",
+      "url": "./?go=log",
+      "icons": [
+        {
+          "src": "./icons/q-log.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Shopping list",
+      "url": "./?go=shop",
+      "icons": [
+        {
+          "src": "./icons/q-shop.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
